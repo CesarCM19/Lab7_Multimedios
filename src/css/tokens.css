@@ -1,0 +1,55 @@
+:root {
+  /* Base palette */
+  --bg-0: #060608;
+  --bg-1: #0d0d12;
+  --bg-2: #111118;
+  --bg-3: #18181f;
+  --bg-4: #1e1e28;
+  --surface: #22222d;
+  --surface-hi: #2a2a38;
+
+  /* Borders */
+  --border: #2e2e3f;
+  --border-hi: #3d3d55;
+
+  /* Text */
+  --text-1: #e8e8f0;
+  --text-2: #9999bb;
+  --text-3: #5a5a78;
+  --text-inv: #060608;
+
+  /* Accents */
+  --indigo: #6366f1;
+  --indigo-hi: #818cf8;
+  --indigo-lo: #3730a3;
+  --indigo-glow: #6366f133;
+  --pink: #ec4899;
+  --pink-hi: #f472b6;
+  --pink-lo: #9d174d;
+  --pink-glow: #ec489933;
+
+  /* States */
+  --success: #22c55e;
+  --warn: #f59e0b;
+
+  /* Fonts */
+  --font-display: 'Rajdhani', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-body: 'DM Sans', sans-serif;
+
+  /* Spacing scale */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+
+  /* Sidebar */
+  --sidebar-w: 340px;
+
+  /* Skill node */
+  --node-size: 72px;
+  --node-gap: 6px;
+}
