@@ -1,0 +1,238 @@
+/* ── Sidebar Header ── */
+#sidebar-header {
+  padding: var(--s4) var(--s4) var(--s3);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-bottom: var(--s3);
+}
+
+.logo-icon {
+  font-size: 22px;
+  color: var(--indigo-hi);
+  filter: drop-shadow(0 0 6px var(--indigo));
+  line-height: 1;
+}
+
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--text-1);
+  text-transform: uppercase;
+}
+
+.logo-text strong {
+  color: var(--indigo-hi);
+}
+
+#course-title-wrap {
+  padding: var(--s2) var(--s3);
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--indigo);
+}
+
+.course-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--indigo-hi);
+  letter-spacing: 0.15em;
+  margin-bottom: 2px;
+}
+
+.course-name {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-1);
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+
+/* ── Skill Tree Container ── */
+#skill-tree-container {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--s3) var(--s3);
+}
+
+/* ── Skill Tree Web Component ── */
+skill-tree {
+  display: block;
+  width: 100%;
+}
+
+.phase-block {
+  margin-bottom: var(--s4);
+}
+
+.phase-header {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-bottom: var(--s2);
+  padding: var(--s1) var(--s2);
+}
+
+.phase-number {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--pink-hi);
+  opacity: 0.7;
+  letter-spacing: 0.1em;
+}
+
+.phase-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.phase-divider {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--border), transparent);
+}
+
+.nodes-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--node-gap);
+  align-items: flex-start;
+}
+
+/* ── Skill Node Web Component ── */
+skill-node {
+  display: block;
+  width: var(--node-size);
+  height: var(--node-size);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.node-inner {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.15s, background 0.15s, transform 0.1s;
+  user-select: none;
+}
+
+.node-inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 40%, var(--indigo-glow));
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.node-inner:hover {
+  border-color: var(--indigo-hi);
+  background: var(--bg-4);
+  transform: translateY(-1px);
+}
+
+.node-inner:hover::before { opacity: 1; }
+
+.node-inner:active { transform: translateY(0) scale(0.97); }
+
+.node-inner.active {
+  border-color: var(--pink);
+  background: var(--bg-4);
+  box-shadow: 0 0 0 1px var(--pink-lo), inset 0 0 12px var(--pink-glow);
+}
+
+.node-inner.active::before {
+  background: linear-gradient(135deg, transparent 40%, var(--pink-glow));
+  opacity: 1;
+}
+
+.node-inner.completed {
+  border-color: var(--indigo-lo);
+}
+
+.node-inner.completed .node-icon { opacity: 0.6; }
+
+/* Corner accents */
+.node-inner::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 8px; height: 8px;
+  border-top: 1px solid var(--indigo-hi);
+  border-left: 1px solid var(--indigo-hi);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.node-inner:hover::after,
+.node-inner.active::after { opacity: 1; }
+
+.node-icon {
+  font-size: 22px;
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.node-label {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--text-2);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  padding: 0 4px;
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.node-inner.active .node-label { color: var(--pink-hi); }
+
+/* Completed checkmark */
+.node-check {
+  position: absolute;
+  top: 3px; right: 3px;
+  font-size: 8px;
+  color: var(--success);
+  z-index: 2;
+  display: none;
+}
+
+.node-inner.completed .node-check { display: block; }
+
+/* Connector lines between nodes */
+.connector-h {
+  position: absolute;
+  top: 50%;
+  right: calc(-1 * var(--node-gap));
+  width: var(--node-gap);
+  height: 1px;
+  background: var(--border);
+  transform: translateY(-50%);
+}
